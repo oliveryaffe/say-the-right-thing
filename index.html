@@ -17,7 +17,6 @@
 html{min-height:100%;font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text)}
 body{min-height:100vh;overflow-x:hidden;position:relative}
 
-/* BG */
 .bg-layer{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,61,61,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,61,61,0.04) 1px,transparent 1px);background-size:48px 48px;animation:gridScroll 20s linear infinite}
 @keyframes gridScroll{from{background-position:0 0}to{background-position:48px 48px}}
@@ -27,7 +26,6 @@ body{min-height:100vh;overflow-x:hidden;position:relative}
 @keyframes pulse1{from{opacity:.6;transform:scale(1)}to{opacity:1;transform:scale(1.15)}}
 @keyframes pulse2{from{opacity:.4;transform:scale(1)}to{opacity:.9;transform:scale(1.2)}}
 
-/* LAYOUT */
 #app{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem 1rem}
 .panel{width:100%;max-width:600px}
 .screen{display:none;animation:fadeUp .4s ease both}
@@ -38,13 +36,11 @@ body{min-height:100vh;overflow-x:hidden;position:relative}
 .top-tag{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:.75rem}
 .main-title{font-family:'Black Han Sans',sans-serif;font-size:clamp(52px,10vw,88px);line-height:.95;color:var(--text);text-transform:uppercase;margin-bottom:.5rem;text-shadow:4px 4px 0 var(--red-dark),8px 8px 0 rgba(255,61,61,0.2);letter-spacing:-.02em}
 .tagline{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2rem}
-.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.75rem}
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.5rem}
 .feat{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
 .feat-title{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text);margin-bottom:4px}
 .feat-desc{font-size:13px;color:var(--muted);line-height:1.4}
-
-/* scoring key on start screen */
-.score-key{display:flex;flex-direction:column;gap:7px;margin-bottom:1.75rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.score-key{display:flex;flex-direction:column;gap:7px;margin-bottom:1.5rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
 .score-key-title{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 .sk-row{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
 .sk-badge{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.05em;padding:2px 8px;border-radius:99px;white-space:nowrap}
@@ -52,7 +48,6 @@ body{min-height:100vh;overflow-x:hidden;position:relative}
 .sk-close{background:rgba(255,184,0,.15);color:#FFB800;border:1px solid rgba(255,184,0,.3)}
 .sk-poor{background:rgba(255,140,66,.15);color:#FF8C42;border:1px solid rgba(255,140,66,.3)}
 .sk-fatal{background:rgba(255,61,61,.15);color:#FF6B6B;border:1px solid rgba(255,61,61,.3)}
-
 .pre-text{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:2rem;border-left:3px solid var(--red);padding-left:1rem}
 .btn-start{display:block;width:100%;padding:18px;background:var(--red);border:none;border-radius:10px;font-family:'Black Han Sans',sans-serif;font-size:26px;text-transform:uppercase;color:#fff;cursor:pointer;letter-spacing:.04em;transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}
 .btn-start::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,255,255,.08),transparent);pointer-events:none}
@@ -79,7 +74,7 @@ body{min-height:100vh;overflow-x:hidden;position:relative}
 /* QUESTION */
 .q-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:1rem}
 .q-cat{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:99px;margin-bottom:.75rem}
-.q-text{font-family:'Barlow Condensed',sans-serif;font-size:clamp(18px,4vw,24px);font-weight:700;line-height:1.3;color:var(--text);margin-bottom:.5rem}
+.q-text{font-family:'Barlow Condensed',sans-serif;font-size:clamp(17px,3.8vw,23px);font-weight:700;line-height:1.3;color:var(--text);margin-bottom:.5rem}
 .q-hint{font-size:13px;color:var(--muted);font-style:italic;line-height:1.45}
 
 /* OPTIONS */
@@ -90,20 +85,15 @@ body{min-height:100vh;overflow-x:hidden;position:relative}
 .opt:hover:not(:disabled){background:var(--card2);border-color:var(--border2)}
 .opt:disabled{cursor:default}
 .opt-key{min-width:28px;height:28px;border-radius:6px;background:rgba(255,255,255,.06);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;flex-shrink:0;color:var(--muted);transition:all .15s}
-
-/* tier colouring */
 .opt.tier-perfect{background:rgba(57,255,106,.08);border-color:rgba(57,255,106,.4)}
 .opt.tier-perfect::before{background:var(--green)}
 .opt.tier-perfect .opt-key{background:rgba(57,255,106,.2);border-color:rgba(57,255,106,.5);color:var(--green)}
-
 .opt.tier-close{background:rgba(255,184,0,.07);border-color:rgba(255,184,0,.35)}
 .opt.tier-close::before{background:var(--amber)}
 .opt.tier-close .opt-key{background:rgba(255,184,0,.2);border-color:rgba(255,184,0,.4);color:var(--amber)}
-
 .opt.tier-poor{background:rgba(255,140,66,.07);border-color:rgba(255,140,66,.35)}
 .opt.tier-poor::before{background:var(--orange)}
 .opt.tier-poor .opt-key{background:rgba(255,140,66,.2);border-color:rgba(255,140,66,.4);color:var(--orange)}
-
 .opt.tier-fatal{background:rgba(255,61,61,.08);border-color:rgba(255,61,61,.4)}
 .opt.tier-fatal::before{background:var(--red)}
 .opt.tier-fatal .opt-key{background:rgba(255,61,61,.2);border-color:rgba(255,61,61,.5);color:var(--red)}
@@ -116,10 +106,10 @@ body{min-height:100vh;overflow-x:hidden;position:relative}
 .feedback.fb-fatal{background:rgba(255,61,61,.06);border-color:rgba(255,61,61,.25)}
 .fb-header{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
 .fb-tier-badge{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:3px 10px;border-radius:99px}
-.fb-tier-badge.tb-perfect{background:rgba(57,255,106,.2);color:#39FF6A;border:1px solid rgba(57,255,106,.4)}
-.fb-tier-badge.tb-close{background:rgba(255,184,0,.2);color:#FFB800;border:1px solid rgba(255,184,0,.4)}
-.fb-tier-badge.tb-poor{background:rgba(255,140,66,.2);color:#FF8C42;border:1px solid rgba(255,140,66,.4)}
-.fb-tier-badge.tb-fatal{background:rgba(255,61,61,.2);color:#FF6B6B;border:1px solid rgba(255,61,61,.4)}
+.tb-perfect{background:rgba(57,255,106,.2);color:#39FF6A;border:1px solid rgba(57,255,106,.4)}
+.tb-close{background:rgba(255,184,0,.2);color:#FFB800;border:1px solid rgba(255,184,0,.4)}
+.tb-poor{background:rgba(255,140,66,.2);color:#FF8C42;border:1px solid rgba(255,140,66,.4)}
+.tb-fatal{background:rgba(255,61,61,.2);color:#FF6B6B;border:1px solid rgba(255,61,61,.4)}
 .fb-pts-pill{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;color:var(--amber);background:rgba(255,184,0,.1);border:1px solid rgba(255,184,0,.25);padding:3px 10px;border-radius:99px}
 .fb-pts-pill.no-pts{color:var(--muted);background:rgba(255,255,255,.04);border-color:var(--border)}
 .fb-text{font-size:14px;color:var(--muted);line-height:1.55}
@@ -129,6 +119,23 @@ body{min-height:100vh;overflow-x:hidden;position:relative}
 /* NEXT BTN */
 .btn-next{width:100%;padding:13px;background:transparent;border:1px solid var(--border2);border-radius:10px;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text);cursor:pointer;display:none;transition:all .15s}
 .btn-next:hover{background:var(--card2);border-color:rgba(255,255,255,.25)}
+
+/* NAME ENTRY */
+.name-entry-wrap{text-align:center;margin-bottom:2rem}
+.name-entry-title{font-family:'Black Han Sans',sans-serif;font-size:clamp(28px,6vw,44px);text-transform:uppercase;line-height:1.1;margin-bottom:.4rem;text-shadow:2px 2px 0 var(--red-dark)}
+.name-entry-sub{font-size:14px;color:var(--muted);margin-bottom:1.5rem;line-height:1.5}
+.score-reveal{text-align:center;margin-bottom:1.5rem}
+.score-reveal-pts{font-family:'Black Han Sans',sans-serif;font-size:72px;color:var(--amber);line-height:1;text-shadow:3px 3px 0 rgba(255,184,0,.25)}
+.score-reveal-label{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.name-input-row{display:flex;gap:10px;margin-bottom:1rem}
+.name-input{flex:1;padding:14px 16px;background:var(--card);border:1px solid var(--border2);border-radius:10px;font-family:'Barlow',sans-serif;font-size:16px;color:var(--text);outline:none;transition:border-color .15s}
+.name-input::placeholder{color:var(--muted)}
+.name-input:focus{border-color:rgba(255,184,0,.5)}
+.btn-submit-score{padding:14px 20px;background:var(--amber);border:none;border-radius:10px;font-family:'Black Han Sans',sans-serif;font-size:18px;color:#1a1200;cursor:pointer;letter-spacing:.03em;transition:all .15s;white-space:nowrap}
+.btn-submit-score:hover{background:#ffc933;transform:translateY(-1px)}
+.btn-submit-score:disabled{opacity:.5;cursor:default;transform:none}
+.skip-link{font-size:13px;color:var(--muted);text-decoration:underline;cursor:pointer;display:block;text-align:center;margin-top:.5rem}
+.skip-link:hover{color:var(--text)}
 
 /* RESULT */
 .go-banner{font-family:'Black Han Sans',sans-serif;font-size:clamp(40px,9vw,72px);text-transform:uppercase;line-height:1;margin-bottom:.5rem;text-shadow:3px 3px 0 var(--red-dark)}
@@ -144,6 +151,26 @@ body{min-height:100vh;overflow-x:hidden;position:relative}
 .stat{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.85rem .5rem;text-align:center}
 .stat-val{font-family:'Black Han Sans',sans-serif;font-size:26px;color:var(--text)}
 .stat-lbl{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+
+/* LEADERBOARD */
+.lb-section{margin-bottom:1.5rem}
+.lb-title{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.75rem;display:flex;align-items:center;gap:8px}
+.lb-title-icon{font-size:16px}
+.lb-empty{font-size:14px;color:var(--muted);padding:1rem;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:10px}
+.lb-table{width:100%;border-collapse:collapse}
+.lb-table th{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:6px 10px;text-align:left;border-bottom:1px solid var(--border)}
+.lb-table th:last-child{text-align:right}
+.lb-table td{padding:10px 10px;font-size:14px;color:var(--text);border-bottom:1px solid var(--border)}
+.lb-table td:last-child{text-align:right;font-family:'Black Han Sans',sans-serif;font-size:16px;color:var(--amber)}
+.lb-table tr:last-child td{border-bottom:none}
+.lb-table tr.lb-you td{color:var(--amber)}
+.lb-table tr.lb-you td:first-child::after{content:' ← you';font-size:11px;color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-weight:600}
+.lb-rank{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--muted);min-width:24px;display:inline-block}
+.lb-rank.gold{color:#FFB800}
+.lb-rank.silver{color:#aaa}
+.lb-rank.bronze{color:#CD7F32}
+.lb-wrapper{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+
 .btn-again{display:block;width:100%;padding:16px;background:var(--red);border:none;border-radius:10px;font-family:'Black Han Sans',sans-serif;font-size:24px;text-transform:uppercase;color:#fff;cursor:pointer;letter-spacing:.04em;transition:all .15s;box-shadow:0 4px 24px var(--red-glow)}
 .btn-again:hover{transform:translateY(-2px);box-shadow:0 8px 32px var(--red-glow)}
 
@@ -157,16 +184,14 @@ body{min-height:100vh;overflow-x:hidden;position:relative}
 @media(max-width:480px){
   .feature-grid{grid-template-columns:1fr}
   .stats-row{grid-template-columns:1fr 1fr}
+  .name-input-row{flex-direction:column}
 }
 </style>
 </head>
 <body>
-
 <div class="bg-layer">
-  <div class="bg-grid"></div>
-  <div class="bg-vignette"></div>
-  <div class="bg-glow-1"></div>
-  <div class="bg-glow-2"></div>
+  <div class="bg-grid"></div><div class="bg-vignette"></div>
+  <div class="bg-glow-1"></div><div class="bg-glow-2"></div>
 </div>
 <div class="flash-overlay" id="flash"></div>
 <div class="pts-pop" id="pts-pop"></div>
@@ -179,8 +204,8 @@ body{min-height:100vh;overflow-x:hidden;position:relative}
     <div class="main-title">Say The<br>Right Thing</div>
     <div class="tagline">For Men. Good Luck. You'll Need It.</div>
     <div class="feature-grid">
-      <div class="feat"><div class="feat-title">12 Questions</div><div class="feat-desc">Classic danger zones, lovingly recreated</div></div>
-      <div class="feat"><div class="feat-title">3 Lives</div><div class="feat-desc">Only one answer per question will cost you one</div></div>
+      <div class="feat"><div class="feat-title">30 Questions</div><div class="feat-desc">12 random ones each game — no two sessions alike</div></div>
+      <div class="feat"><div class="feat-title">3 Lives</div><div class="feat-desc">Some questions have TWO wrong answers. Yes, really.</div></div>
     </div>
     <div class="score-key">
       <div class="score-key-title">How scoring works</div>
@@ -221,6 +246,23 @@ body{min-height:100vh;overflow-x:hidden;position:relative}
     <button class="btn-next" id="btn-next">Continue →</button>
   </div>
 
+  <!-- NAME ENTRY -->
+  <div class="screen" id="screen-name">
+    <div class="name-entry-wrap">
+      <div class="name-entry-title" id="name-banner"></div>
+      <div class="name-entry-sub" id="name-sub"></div>
+    </div>
+    <div class="score-reveal">
+      <div class="score-reveal-pts" id="name-score"></div>
+      <div class="score-reveal-label">points scored</div>
+    </div>
+    <div class="name-input-row">
+      <input class="name-input" id="name-input" type="text" maxlength="20" placeholder="Enter your name (or alias)..." />
+      <button class="btn-submit-score" id="btn-submit" onclick="submitScore()">Add to Board</button>
+    </div>
+    <span class="skip-link" onclick="showResult()">Skip — just show me the leaderboard</span>
+  </div>
+
   <!-- RESULT -->
   <div class="screen" id="screen-result">
     <div class="go-banner" id="result-banner"></div>
@@ -240,223 +282,414 @@ body{min-height:100vh;overflow-x:hidden;position:relative}
       <div class="stat"><div class="stat-val" id="s-poor"></div><div class="stat-lbl">Weak</div></div>
       <div class="stat"><div class="stat-val" id="s-fatal"></div><div class="stat-lbl">Fatal</div></div>
     </div>
+    <div class="lb-section">
+      <div class="lb-title"><span class="lb-title-icon">🏆</span> Hall of Shame (and occasional glory)</div>
+      <div id="lb-container"></div>
+    </div>
     <button class="btn-again" onclick="startGame()">Play Again</button>
   </div>
 
 </div></div>
 
 <script>
-// tier: 0=perfect(100pts,streak), 1=close(50pts), 2=poor(25pts), 3=fatal(0pts,lose life)
+// tier: 0=perfect(100pts+streak), 1=close(50pts), 2=poor(25pts), 3=fatal(0pts,lose life)
+// Each question has exactly 4 options. fatals field says how many are tier 3.
 const QS = [
+  // ── BATCH 1 (original 15, rewritten with variable fatals) ──
   {
-    q: "She's had a long day at work. What does she actually want from you?",
-    hint: "Think very carefully. Your answer will be evaluated.",
-    cat: "Emotional IQ", catBg: "rgba(180,100,255,.15)", catCol: "#CC88FF",
-    opts: [
-      { text: "Listen, nod, and say 'that sounds awful, babe'", tier: 0, reply: "PERFECT. She does not want solutions. She wants a human emotional sponge. You passed." },
-      { text: "Pour her a glass of wine and sit close without saying much", tier: 1, reply: "Pretty good. Wine and presence? She'll take it. Next time try actually asking about her day though." },
-      { text: "Tell her about YOUR day too — suffering loves company", tier: 2, reply: "Technically you're bonding. But she didn't ask about your day, did she. Read the room." },
-      { text: "Fix all her problems with a detailed action plan", tier: 3, reply: "She did not ask for a consultant. She asked for a partner. Your LinkedIn skills are not welcome here." }
+    q:"She's had a long day at work. What does she actually want from you?",
+    hint:"Think very carefully. Your answer will be evaluated.",
+    cat:"Emotional IQ",catBg:"rgba(180,100,255,.15)",catCol:"#CC88FF",
+    opts:[
+      {text:"Listen, nod, and say 'that sounds absolutely awful, babe'",tier:0,reply:"PERFECT. Not a single solution offered. Just pure, undiluted empathy. She's lucky to have you."},
+      {text:"Pour her a wine, sit close, and let her vent",tier:1,reply:"Pretty good. Wine and presence is a strong combo. Next time also ask questions. But tonight? You're safe."},
+      {text:"Tell her about your day too — suffering loves company",tier:2,reply:"Technically you're bonding. But she didn't ask about your day, did she. Redirect. Always redirect."},
+      {text:"Fix all her problems with a detailed action plan",tier:3,reply:"She did not request a consultant. She requested a partner. Your action plan has been filed in the bin."}
     ],
-    best: "Just listen. Nod. Say 'that sounds awful.' That's it. That's the whole job."
+    best:"Just listen. Nod. Say 'that sounds awful.' That's literally the whole job."
   },
   {
-    q: "She asks 'does this outfit look okay?' What is the ONLY truly safe answer?",
-    hint: "Landmines in every direction. Choose wisely.",
-    cat: "Fashion Diplomacy", catBg: "rgba(255,184,0,.15)", catCol: "#FFB800",
-    opts: [
-      { text: "'You look absolutely gorgeous in whatever you wear'", tier: 0, reply: "PERFECT. Unconditional. Flattering. Unimpeachable. You've cracked the code." },
-      { text: "'You look great — really suits you'", tier: 1, reply: "Solid effort. Direct and positive. Loses marks only for not being quite poetic enough." },
-      { text: "'It looks fine'", tier: 2, reply: "'Fine.' Fine is what you say about the weather. She is not the weather. Try again." },
-      { text: "'Honestly? The blue one from Tuesday was better'", tier: 3, reply: "You offered an unsolicited comparison. You are now sleeping on the comparison." }
+    q:"She asks 'does this outfit look okay?' What is the ONLY truly safe answer?",
+    hint:"Landmines in every direction. Every. Single. Direction.",
+    cat:"Fashion Diplomacy",catBg:"rgba(255,184,0,.15)",catCol:"#FFB800",
+    opts:[
+      {text:"'You look absolutely gorgeous in whatever you wear'",tier:0,reply:"PERFECT. Unconditional. Flattering. Bulletproof. You've cracked the code."},
+      {text:"'You look great — really suits you'",tier:1,reply:"Solid effort. Direct and positive. Loses marks only for not being quite poetic enough."},
+      {text:"'It looks fine'",tier:2,reply:"'Fine.' Fine is what you say about the weather. She is not the weather. Upgrade your vocabulary."},
+      {text:"'Honestly? The blue one from Tuesday was better'",tier:3,reply:"You offered an unsolicited comparison. You are now sleeping on the comparison. Enjoy it."}
     ],
-    best: "Compliment first, last, and always. There is no scenario where 'fine' is the right answer."
+    best:"Compliment first, last, and always. 'Fine' is never the answer. Ever."
   },
   {
-    q: "She says 'I'm not angry.' What does this actually mean?",
-    hint: "Decode carefully. Lives have been lost misreading this.",
-    cat: "Advanced Communication", catBg: "rgba(255,61,61,.15)", catCol: "#FF6B6B",
-    opts: [
-      { text: "She is ABSOLUTELY furious and giving you a chance to figure out why", tier: 0, reply: "Correct. You have approximately 4 minutes to identify your crime. Begin immediately." },
-      { text: "She's not angry yet, but she's building a case", tier: 1, reply: "Also valid. Either way, something is brewing and you should be very attentive right now." },
-      { text: "She's tired and genuinely just wants peace", tier: 2, reply: "Possible, but dangerously optimistic. Treat this as a suspicious fire drill regardless." },
-      { text: "She is not angry — she said so", tier: 3, reply: "You took 'I'm not angry' at face value. Heroically naive. She was angry. She remains angry." }
+    q:"She says 'I'm not angry.' Decode this.",
+    hint:"Lives have been lost misreading these three words.",
+    cat:"Advanced Communication",catBg:"rgba(255,61,61,.15)",catCol:"#FF6B6B",
+    opts:[
+      {text:"She is ABSOLUTELY furious and giving you a window to fix it",tier:0,reply:"Correct. You have approximately 4 minutes to identify your crime. Begin your investigation immediately."},
+      {text:"She's not angry yet, but she's building a very thorough case",tier:1,reply:"Also valid. Either way, something is brewing and you should be extremely attentive right now."},
+      {text:"She's tired and genuinely just wants to move on",tier:2,reply:"Possible, but dangerously optimistic. Treat this like a fire alarm even if there's no smoke visible."},
+      {text:"She is not angry — she said so, and she means it",tier:3,reply:"You believed her. Heroically naive. She was angry. She remains angry. She is now also disappointed in your reading comprehension."}
     ],
-    best: "When she says 'I'm not angry', begin your internal investigation immediately. Never relax."
+    best:"'I'm not angry' = start your internal investigation immediately. Never, ever relax."
   },
   {
-    q: "You forgot to do the one thing she asked. Your best opening line is:",
-    hint: "Choose your words. They will echo for weeks.",
-    cat: "Damage Control", catBg: "rgba(255,100,100,.15)", catCol: "#FF8080",
-    opts: [
-      { text: "'You're right, I'm sorry — it won't happen again'", tier: 0, reply: "Outstanding. No excuses, no qualifiers, just accountability. You may sleep in the bed tonight." },
-      { text: "'I completely forgot — that's on me, I'll do it right now'", tier: 1, reply: "Good recovery. Owning it AND fixing it immediately? She'll probably forgive you. Probably." },
-      { text: "'I was going to do it later, I just got busy'", tier: 2, reply: "'Later' is the graveyard of promises. She's heard this. She's keeping score." },
-      { text: "'Did you remind me though?'", tier: 3, reply: "You just made it her fault. Genuinely stunning. You are now doing it AND apologising for the question." }
+    q:"You forgot to do the one thing she asked. Your opening line is:",
+    hint:"These words will echo. Choose carefully.",
+    cat:"Damage Control",catBg:"rgba(255,100,100,.15)",catCol:"#FF8080",
+    opts:[
+      {text:"'You're right, I'm sorry — it won't happen again'",tier:0,reply:"Outstanding. Clean. Accountable. No qualifiers. You may sleep in the bed tonight."},
+      {text:"'I completely forgot — that's on me, doing it right now'",tier:1,reply:"Excellent recovery. Owning it AND fixing it in real time? She'll probably forgive you. Probably."},
+      {text:"'I was going to do it later, I just got really busy'",tier:2,reply:"'Later' is the graveyard of promises. She's heard this. She has a spreadsheet of every 'later.'"},
+      {text:"'Did you remind me though?'",tier:3,reply:"You made it her fault. In one sentence. You are now doing it AND apologising for having the audacity to ask that question."}
     ],
-    best: "Short. Accountable. No 'but'. 'You're right, I'm sorry' is a complete sentence."
+    best:"Short. Accountable. Zero 'buts'. 'You're right, I'm sorry' is a grammatically complete sentence."
   },
   {
-    q: "Her friends are coming over. What is your primary duty?",
-    hint: "You have a specific role in this scenario. Know it.",
-    cat: "Social Strategy", catBg: "rgba(57,255,106,.12)", catCol: "#39FF6A",
-    opts: [
-      { text: "Make snacks, greet everyone warmly, then quietly disappear", tier: 0, reply: "Textbook. You showed up, you were charming, you exited cleanly. Supporting actor of the year." },
-      { text: "Be helpful in the background — drinks, snacks — without hovering", tier: 1, reply: "Very strong. You were useful and invisible. She'll mention this to them after you leave. Positively." },
-      { text: "Join in for a bit but make yourself scarce when it gets deep", tier: 2, reply: "Acceptable. You read the room eventually. 'Eventually' is doing a lot of work there." },
-      { text: "Join in for the whole evening — you're great with people", tier: 3, reply: "This is her time with her friends. Your presence, however charming, was not requested. Vanish." }
+    q:"Her friends are coming over. What is your role in this evening?",
+    hint:"You have a very specific function here. Know it.",
+    cat:"Social Strategy",catBg:"rgba(57,255,106,.12)",catCol:"#39FF6A",
+    opts:[
+      {text:"Make snacks, greet everyone warmly, then quietly vanish upstairs",tier:0,reply:"Textbook. Showed up, was charming, exited without being asked. Supporting actor of the century."},
+      {text:"Be useful in the background — drinks, snacks — without hovering",tier:1,reply:"Very strong. Useful and invisible is a masterclass in emotional intelligence."},
+      {text:"Join in for a bit, then disappear when it gets deep and personal",tier:2,reply:"Acceptable. You read the room eventually. 'Eventually' is doing some heavy lifting there."},
+      {text:"Stay for the whole evening — you're genuinely great with people",tier:3,reply:"This is her time with her friends. Your presence, however dazzling, was not on the guest list. Vanish."}
     ],
-    best: "Snacks. Hello. Disappear. This is the formula. Do not deviate."
+    best:"Snacks. Hello. Disappear. This is the three-step formula. Do not deviate from the formula."
   },
   {
-    q: "She's watching her comfort show for the 6th time this year. You:",
-    hint: "She knows you don't get it. Say something anyway.",
-    cat: "Viewing Habits", catBg: "rgba(100,180,255,.12)", catCol: "#64B4FF",
-    opts: [
-      { text: "Sit down beside her, watch it, and ask nothing", tier: 0, reply: "CORRECT. Silent presence. No commentary. If she quotes it, you laugh. This is love." },
-      { text: "Sit with her and ask a couple of genuine questions about the plot", tier: 1, reply: "Nice — you showed curiosity. Some people might find questions mid-show annoying, but the effort counts." },
-      { text: "Watch for 20 minutes then quietly slip away to do something else", tier: 2, reply: "Half credit. You showed up, then you didn't. The effort was appreciated. The exit, less so." },
-      { text: "'Haven't we basically memorised this by now?'", tier: 3, reply: "You questioned the comfort show. You are now the problem. The show stays. You're on thin ice." }
+    q:"She's watching her comfort show for the 6th time this year.",
+    hint:"It's sacred. Tread accordingly.",
+    cat:"Viewing Habits",catBg:"rgba(100,180,255,.12)",catCol:"#64B4FF",
+    opts:[
+      {text:"Sit down beside her and watch it without a single comment",tier:0,reply:"CORRECT. Silent presence. No commentary. If she quotes it, you laugh. This is what love looks like."},
+      {text:"Sit with her and ask a couple of genuine questions about the characters",tier:1,reply:"Nice — you showed curiosity. Some people find questions mid-show mildly annoying. The effort still counts."},
+      {text:"Watch 20 minutes, then quietly leave to do something else",tier:2,reply:"You showed up, then you didn't. The entry was appreciated. The exit was noted."},
+      {text:"'Haven't we basically memorised this by now?'",tier:3,reply:"You questioned the comfort show. You are now the problem. The show will outlast this relationship if you're not careful."}
     ],
-    best: "Sit. Watch. No questions, no sighs, no phone. Just be there. That's the whole thing."
+    best:"Sit. Watch. No questions, no sighs, no phone. Just be there. That's literally everything."
   },
   {
-    q: "She's upset. You ask what's wrong. She says 'nothing.' You:",
-    hint: "Your next move will determine the rest of this evening.",
-    cat: "Emotional Navigation", catBg: "rgba(180,100,255,.15)", catCol: "#CC88FF",
-    opts: [
-      { text: "Ask once more gently, then sit close and just be present", tier: 0, reply: "Excellent. One more gentle ask, then physical presence without pressure. She'll talk when she's ready." },
-      { text: "Say 'I'm here if you want to talk' and stay nearby", tier: 1, reply: "Solid. You made yourself available without forcing it. Well calibrated." },
-      { text: "'Okay, let me know if you need anything' — and walk away", tier: 2, reply: "You offered an exit route, which felt efficient. To her, it felt like abandonment. Stay closer." },
-      { text: "Accept 'nothing' and go back to your phone", tier: 3, reply: "'Nothing' is never nothing. You knew this. You chose the phone. The phone cannot comfort her. You could have." }
+    q:"She's upset. You ask what's wrong. She says 'nothing.'",
+    hint:"Your next move determines the trajectory of this entire evening.",
+    cat:"Emotional Navigation",catBg:"rgba(180,100,255,.15)",catCol:"#CC88FF",
+    opts:[
+      {text:"Ask once more gently, then sit close and just be present",tier:0,reply:"Excellent. One gentle follow-up, then physical proximity without pressure. She'll talk when she's ready. You passed."},
+      {text:"Say 'I'm here if you want to talk' and stay in the same room",tier:1,reply:"Solid. You made yourself available without forcing it. Well calibrated effort."},
+      {text:"'Okay, let me know if you need anything' — and walk away",tier:2,reply:"Felt efficient. To her it felt like you couldn't wait to leave. Stay closer next time."},
+      {text:"Accept 'nothing' and go straight back to your phone",tier:3,reply:"You chose the phone. The phone cannot give her a hug. You could have. You didn't. Think about that."}
     ],
-    best: "'Nothing' means 'I want you to try harder.' Gentle ask, then stay close and wait."
+    best:"'Nothing' means 'try harder.' One gentle ask, then stay close and wait it out."
   },
   {
-    q: "She bought something expensive. Before you can think, you say:",
-    hint: "Your first instinct will betray you. Override it.",
-    cat: "Financial Tact", catBg: "rgba(57,255,106,.12)", catCol: "#39FF6A",
-    opts: [
-      { text: "'Oh wow — that's gorgeous, it really suits you / the house'", tier: 0, reply: "Perfect. Enthusiasm first, always. Budget conversations can happen later, calmly, like adults." },
-      { text: "'Nice! Where did you find it?'", tier: 1, reply: "Good deflection. You showed interest without triggering a financial standoff. Smoothly done." },
-      { text: "'Was it on sale?'", tier: 2, reply: "You pivoted to price, but at least not confrontationally. She noticed the pivot though. She always notices." },
-      { text: "'How much was it?'", tier: 3, reply: "'How much was it?' as an opening is not curiosity. It is an audit. You have initiated an audit of her happiness." }
+    q:"She bought something new and expensive. Your first response:",
+    hint:"Your instinct will betray you. Override it immediately.",
+    cat:"Financial Tact",catBg:"rgba(57,255,106,.12)",catCol:"#39FF6A",
+    opts:[
+      {text:"'Oh wow — that's gorgeous, it really suits you / the room'",tier:0,reply:"Perfect. Enthusiasm first, always. Budget conversations can happen later, calmly, like two adults."},
+      {text:"'Nice! Where did you find it?'",tier:1,reply:"Good deflection. Interest shown, no financial confrontation initiated. Smoothly done."},
+      {text:"'Was it on sale?'",tier:2,reply:"You pivoted to price, but gently. She still noticed the pivot. She always notices the pivot."},
+      {text:"'How much was it?'",tier:3,reply:"'How much' as a greeting is not curiosity. It is a formal audit of her happiness. Audits are not welcome here."}
     ],
-    best: "Enthusiasm first. Every time. The price is not your immediate business."
+    best:"Enthusiasm first. Every time. Without exception. The price is nobody's first concern."
   },
   {
-    q: "It's her birthday. She says 'don't make a big deal of it.' You:",
-    hint: "One of the great relationship riddles. Choose carefully.",
-    cat: "Birthday Intelligence", catBg: "rgba(255,61,61,.15)", catCol: "#FF6B6B",
-    opts: [
-      { text: "Make a medium deal — flowers, a reservation, a thoughtful card", tier: 0, reply: "YES. 'Don't make a big deal' means make a TASTEFUL deal. You understood the assignment." },
-      { text: "Plan a lovely quiet dinner, just the two of you", tier: 1, reply: "Beautiful. Intimate, effort-filled, not OTT. She said don't make it big. You made it meaningful instead." },
-      { text: "Get a cake and sing happy birthday — keep it low-key", tier: 2, reply: "Minimal but sweet. She might have wanted slightly more, but at least you didn't do nothing." },
-      { text: "Take her at her word and do absolutely nothing special", tier: 3, reply: "You took 'don't make a big deal' literally. A catastrophic misread. She wanted effort, not nothing. The sofa awaits." }
+    q:"It's her birthday. She says 'don't make a big deal of it.'",
+    hint:"One of the great relationship riddles. There is a correct answer.",
+    cat:"Birthday Intelligence",catBg:"rgba(255,61,61,.15)",catCol:"#FF6B6B",
+    opts:[
+      {text:"Flowers, a reservation, a thoughtful card — medium effort, maximum heart",tier:0,reply:"YES. 'Don't make a big deal' means make a TASTEFUL deal. You cracked the code."},
+      {text:"A lovely quiet dinner, just the two of you",tier:1,reply:"Beautiful. Intimate and effortful without being OTT. She said don't make it big. You made it meaningful. Distinction noted."},
+      {text:"A cake and a heartfelt 'happy birthday' — keep it really low-key",tier:2,reply:"Minimal but sweet. She probably wanted slightly more, but at least you didn't do nothing."},
+      {text:"Take her at her word and do absolutely nothing",tier:3,reply:"You took 'don't make a big deal' literally. A catastrophic misread. Nothing is never the answer. The sofa is ready for you."}
     ],
-    best: "'Don't make a big deal' is code for 'make a thoughtful, medium-sized deal.' Never nothing."
+    best:"'Don't make a big deal' is relationship code for 'make a thoughtful, medium-sized deal.' Never nothing."
   },
   {
-    q: "You're watching a film she chose. It's genuinely not your thing. You:",
-    hint: "Your attitude here is being monitored.",
-    cat: "Cinema Conduct", catBg: "rgba(255,130,0,.12)", catCol: "#FF9A44",
-    opts: [
-      { text: "Watch attentively and ask questions she'll enjoy answering", tier: 0, reply: "Excellent. Engaged. Curious. Interested in her interests. Relationship points awarded." },
-      { text: "Watch it, enjoy being next to her, keep comments to yourself", tier: 1, reply: "Solid. Silent appreciation. You were present and pleasant. That counts." },
-      { text: "Watch most of it but drift off near the end", tier: 2, reply: "You were there in body, less so in spirit. She clocked the drift. Try to stay awake for the finale." },
-      { text: "Quietly scroll your phone after the first 20 minutes", tier: 3, reply: "The phone came out. She saw. The film wasn't the point — spending time together was. You failed the point." }
+    q:"You're watching a film she chose. It's genuinely not your thing.",
+    hint:"Your attitude here is being carefully monitored.",
+    cat:"Cinema Conduct",catBg:"rgba(255,130,0,.12)",catCol:"#FF9A44",
+    opts:[
+      {text:"Watch attentively and ask questions she'll enjoy answering",tier:0,reply:"Excellent. Engaged. Curious. Interested in what she loves. Maximum relationship points awarded."},
+      {text:"Watch it, enjoy being next to her, keep all thoughts to yourself",tier:1,reply:"Solid. Silent appreciation and warmth. You were present and pleasant. That absolutely counts."},
+      {text:"Watch most of it but drift noticeably toward the end",tier:2,reply:"Present in body, not quite in spirit. She clocked the drift. Stay conscious for the finale next time."},
+      {text:"Quietly scroll your phone after the first 20 minutes",tier:3,reply:"The phone came out. She saw. The film was never the point — being together was. You failed the point spectacularly."}
     ],
-    best: "The film is irrelevant. Being present and interested in what she loves — that's the whole game."
+    best:"The film is irrelevant. Being present and genuinely interested in what she loves — that's the whole game."
   },
   {
-    q: "She says you never listen. Your response is:",
-    hint: "Do not, under any circumstances, defend yourself first.",
-    cat: "Listening Skills", catBg: "rgba(255,184,0,.15)", catCol: "#FFB800",
-    opts: [
-      { text: "'I hear you. Tell me more about when you've felt that way'", tier: 0, reply: "OUTSTANDING. You didn't defend. You leaned in. You asked to understand. Genuinely impressive." },
-      { text: "'You're right — I want to do better. Can you help me understand?'", tier: 1, reply: "Very good. Accountability plus collaboration. She can work with this." },
-      { text: "'I'll try to be more present, I know I can be distracted'", tier: 2, reply: "Somewhat defensive but self-aware. It's a start. You named a real thing. Build on it." },
-      { text: "'That's not true — I always listen'", tier: 3, reply: "You just proved her point in real time. By defending yourself instead of listening, you failed to listen. Remarkable." }
+    q:"She says you never listen. Your response:",
+    hint:"Do NOT defend yourself. Whatever you do. Do. Not. Defend. Yourself.",
+    cat:"Listening Skills",catBg:"rgba(255,184,0,.15)",catCol:"#FFB800",
+    opts:[
+      {text:"'I hear you. Tell me more about when you've felt that way'",tier:0,reply:"OUTSTANDING. You didn't defend. You leaned in. You asked to understand more. Gold star. Frame it."},
+      {text:"'You're right — I want to do better. Can you help me understand when?'",tier:1,reply:"Very good. Accountability plus asking for collaboration. She can genuinely work with this."},
+      {text:"'I'll try harder — I know I can get distracted sometimes'",tier:2,reply:"Somewhat defensive but self-aware. It's a start. You named a real thing. Build on it significantly."},
+      {text:"'That's not fair — I always listen to you'",tier:3,reply:"You just proved her point in real time. By defending yourself instead of listening, you failed to listen. The irony is immaculate."}
     ],
-    best: "Don't defend. Don't explain. Ask to understand. That is what listening actually looks like."
+    best:"Don't defend. Don't explain. Ask to understand. That is what listening actually looks like in practice."
   },
   {
-    q: "She asks you to choose between two restaurants. You pick one. She picks the other. You:",
-    hint: "This is not the hill. There is no hill worth dying on here.",
-    cat: "The Art of Losing", catBg: "rgba(255,100,100,.15)", catCol: "#FF8080",
-    opts: [
-      { text: "Immediately back her choice with full enthusiasm", tier: 0, reply: "Correct. Your opinion was never the point. Her feeling supported was the point. You understood." },
-      { text: "Say 'both sound great actually — let's go with yours'", tier: 1, reply: "Good concession. Gracious and easy. Dinner will be fine. You'll be fine. Everyone's fine." },
-      { text: "Go along with her choice but mention you still think yours was better", tier: 2, reply: "You came, but you didn't fully arrive. The little comment was unnecessary. Let it go next time." },
-      { text: "Make a solid case for why your restaurant is objectively superior", tier: 3, reply: "You turned dinner into a debate. You are now eating your 'correct' meal in frosty silence. Was it worth it?" }
+    q:"She asks you to choose between two restaurants. You pick one. She picks the other.",
+    hint:"This is not the hill. There is no hill worth dying on here.",
+    cat:"The Art of Losing",catBg:"rgba(255,100,100,.15)",catCol:"#FF8080",
+    opts:[
+      {text:"Immediately back her choice with genuine enthusiasm",tier:0,reply:"Correct. Your opinion was never the point. Her feeling supported was the point. You understood."},
+      {text:"'Both sound great actually — yours sounds perfect'",tier:1,reply:"Gracious and easy. Dinner will be lovely. You will be fine. Everyone wins."},
+      {text:"Go along with her choice but mention you still think yours was better",tier:2,reply:"You conceded but left a flag in the ground. Nobody needed that flag. Remove the flag."},
+      {text:"Make a solid case for why your restaurant is objectively superior",tier:3,reply:"You turned dinner into a tribunal. You are now eating your 'correct' meal in total silence. Was it worth it?"}
     ],
-    best: "She asked for a suggestion, not a negotiation. Back her choice and enjoy the meal."
+    best:"She asked for a suggestion, not a negotiation. Back her choice immediately and enjoy the meal."
   },
   {
-    q: "She stress-cleans the kitchen at 10pm without saying why. You:",
-    hint: "Something is happening here. Read it correctly.",
-    cat: "Unspoken Signals", catBg: "rgba(100,180,255,.12)", catCol: "#64B4FF",
-    opts: [
-      { text: "Pick up a cloth and start helping without saying a word", tier: 0, reply: "Perfect. No questions. No comments. Just showed up. She noticed. That's everything." },
-      { text: "Make her a cup of tea and leave it on the counter without interrupting", tier: 1, reply: "Excellent read. Tea = 'I see you.' Leaving it without interrupting = 'I respect your process.' Well played." },
-      { text: "Ask 'is everything okay?' gently and leave her to it", tier: 2, reply: "Asking was fine. Leaving was less fine. She might have wanted you to stay. Stay next time." },
-      { text: "Tell her it can wait until morning and she should get some rest", tier: 3, reply: "You tried to resolve the symptom, not the feeling. She doesn't need sleep advice. She needs company." }
+    q:"She stress-cleans the kitchen at 10pm without saying why.",
+    hint:"Something significant is happening here. Read it correctly.",
+    cat:"Unspoken Signals",catBg:"rgba(100,180,255,.12)",catCol:"#64B4FF",
+    opts:[
+      {text:"Pick up a cloth and start helping, silently, without being asked",tier:0,reply:"Perfect. No questions. No comments. You just showed up and helped. She noticed absolutely everything."},
+      {text:"Make her a cup of tea and leave it on the counter without interrupting",tier:1,reply:"Excellent read. Tea = 'I see you and I care.' Leaving it without interrupting = 'I respect your process.' Gold."},
+      {text:"Ask 'is everything okay?' gently, then leave her to it",tier:2,reply:"The ask was kind. Leaving was less ideal. She may have wanted you to stay. Linger a bit longer next time."},
+      {text:"Tell her it can wait until morning and she should get some rest",tier:3,reply:"You tried to resolve the symptom, not the feeling. She doesn't need sleep advice. She needs your presence. Big miss."}
     ],
-    best: "Join in silently. Make tea. Don't ask, don't advise — just be there. That's it."
+    best:"Join in silently. Make tea. Don't advise, don't ask — just be there. That's the whole move."
   },
   {
-    q: "She wants to talk about 'us' and 'where things are going.' You:",
-    hint: "Do not activate the deer-in-headlights face. Do not.",
-    cat: "Relationship Depth", catBg: "rgba(255,184,0,.15)", catCol: "#FFB800",
-    opts: [
-      { text: "Put your phone down, sit properly, and genuinely engage", tier: 0, reply: "Excellent. Full attention. No deflection. She will remember this moment. So will you, fondly." },
-      { text: "Take a breath and say 'I'm glad you brought this up'", tier: 1, reply: "Good opener. You validated the conversation before it even started. That's a great instinct." },
-      { text: "Listen, but mostly wait for it to be over", tier: 2, reply: "Your body was present. Your mind was elsewhere. She can tell. She can always tell." },
-      { text: "Say 'everything's fine though, isn't it?' and wait for it to pass", tier: 3, reply: "You tried to close the conversation before it opened. She noticed. This conversation is now longer." }
+    q:"She wants to talk about 'us' and 'where things are going.'",
+    hint:"Do not activate the deer-in-headlights face. Absolutely do not.",
+    cat:"Relationship Depth",catBg:"rgba(255,184,0,.15)",catCol:"#FFB800",
+    opts:[
+      {text:"Put your phone face down, sit properly, and genuinely engage",tier:0,reply:"Excellent. Full attention. Zero deflection. She will remember this moment. So will you, warmly."},
+      {text:"Take a breath and say 'I'm glad you brought this up'",tier:1,reply:"Perfect opener. You validated the conversation before it even started. That's a genuinely great instinct."},
+      {text:"Listen, but mostly wait for it to be over",tier:2,reply:"Your body was present. Your mind was on the football scores. She can tell. She always can."},
+      {text:"Say 'everything's fine though, isn't it?' and wait for it to pass",tier:3,reply:"You attempted to close the conversation before it opened. It is now much, much longer. Well done."}
     ],
-    best: "Be present. Be curious. Ask questions. This conversation is an opportunity, not a threat."
+    best:"Be present. Be curious. Ask questions. This conversation is an opportunity, not a threat."
   },
   {
-    q: "She's on the phone to her mum for the third time today. You:",
-    hint: "Mum is untouchable. There is no commentary appropriate here.",
-    cat: "Family Wisdom", catBg: "rgba(57,255,106,.12)", catCol: "#39FF6A",
-    opts: [
-      { text: "Quietly make her a cup of tea and leave it next to her", tier: 0, reply: "Masterful. Tea. Silent. No commentary. No eye contact. You have achieved enlightenment." },
-      { text: "Leave the room and give her privacy", tier: 1, reply: "Respectful and sensible. You read the room and removed yourself. Good instinct." },
-      { text: "Hover nearby in case she needs anything", tier: 2, reply: "Well-intentioned but it might feel like surveillance. Give her more space next time." },
-      { text: "Mouth 'again?' with a look of theatrical exhaustion", tier: 3, reply: "You made a face. About her mum. She saw the face. The face has consequences. Retract the face." }
+    q:"She's on the phone to her mum for the third time today.",
+    hint:"Mum is untouchable. There is zero appropriate commentary.",
+    cat:"Family Wisdom",catBg:"rgba(57,255,106,.12)",catCol:"#39FF6A",
+    opts:[
+      {text:"Quietly make her a cup of tea and leave it next to her",tier:0,reply:"Masterful. Tea. Silent delivery. No eye contact. No commentary. You have achieved complete enlightenment."},
+      {text:"Leave the room and give her some space and privacy",tier:1,reply:"Respectful and sensible. You removed yourself gracefully. Excellent instinct."},
+      {text:"Hover nearby just in case she needs something",tier:2,reply:"Well-intentioned, but it can feel like gentle surveillance. Give her a bit more breathing room next time."},
+      {text:"Mouth 'again?!' with theatrical exhaustion where she can see you",tier:3,reply:"You made a face. About her mum. She saw the face. The face has entered the permanent record. Retract nothing — it's too late."}
     ],
-    best: "Tea. Exit. Silence. Mum calls are sacred and eternal. Your job is to support from a distance."
+    best:"Tea. Exit. Silence. Mum calls are sacred. Your job is to support invisibly from a respectful distance."
+  },
+
+  // ── BATCH 2 (15 new questions) ──
+  {
+    q:"She's had a terrible haircut and asks what you think.",
+    hint:"Every word you say here will be repeated to her friends. Choose wisely.",
+    cat:"Diplomatic Immunity",catBg:"rgba(255,61,61,.15)",catCol:"#FF6B6B",
+    opts:[
+      {text:"'It actually really suits you — brings out your eyes'",tier:0,reply:"Flawless. You found the positive angle and committed to it with conviction. You are a trained diplomat."},
+      {text:"'It's different! It'll be great once you style it your way'",tier:1,reply:"Clever pivot to potential. You didn't lie, you just... looked further ahead. She appreciates the optimism."},
+      {text:"'It's fine, hair grows back quickly'",tier:2,reply:"'It's fine' and 'it grows back' in the same sentence. She now knows you hate it. You told her everything."},
+      {text:"'Oh. Yeah. It's a bit shorter than you usually go, isn't it?'",tier:3,reply:"You described the problem out loud. With your mouth. To her face. 'A bit shorter' is not comfort. It is a verdict."}
+    ],
+    best:"Find one genuine thing you like and lead with it. Hair grows back. The memory of your words does not."
+  },
+  {
+    q:"She's had a bad day and says 'I just want to cry.' You:",
+    hint:"This is not a problem to be solved. Repeat that to yourself.",
+    cat:"Emotional IQ",catBg:"rgba(180,100,255,.15)",catCol:"#CC88FF",
+    opts:[
+      {text:"'Come here.' Open arms. Say nothing else.",tier:0,reply:"Perfect. No words needed. Physical presence and open arms is the single correct answer. You nailed it."},
+      {text:"'Do you want to talk about it or just have a cry?'",tier:1,reply:"Very thoughtful. You gave her agency over what she needed. That's quite advanced. Well played."},
+      {text:"'Try not to cry — things will look better tomorrow'",tier:2,reply:"You tried to prevent the cry. She didn't ask to be talked out of it. She asked to be held through it. Different thing."},
+      {text:"'What happened? Walk me through it step by step'",tier:3,reply:"You turned her emotional moment into a debrief. She needed a hug. You handed her an agenda. Spectacular miss."}
+    ],
+    best:"Open arms. Silence. Let her cry. That's it. There is no step two."
+  },
+  {
+    q:"You're late home and forgot to text. She's been waiting for dinner.",
+    hint:"The hole is already dug. Decide how much deeper you'd like it.",
+    cat:"Damage Control",catBg:"rgba(255,100,100,.15)",catCol:"#FF8080",
+    opts:[
+      {text:"'I'm so sorry — completely my fault, I should have texted. Let me make it up to you'",tier:0,reply:"Immaculate. Apology, ownership, action plan. All in one breath. She's already softening."},
+      {text:"'I'm really sorry, I got caught up — dinner on me this week'",tier:1,reply:"Good. Sorry plus compensation. She'll accept this. You got away with it. Don't do it again."},
+      {text:"'Traffic was absolutely awful — you wouldn't believe it'",tier:2,reply:"Traffic might be true. It is also irrelevant. She wanted a text, not an explanation. Apologise first, always."},
+      {text:"'I didn't think you'd mind waiting — it's only been an hour'",tier:3,reply:"'Only an hour.' You have just described her time as worthless. Congratulations on making this considerably worse."}
+    ],
+    best:"Apologise first. Own it completely. Then fix it. In that order. Every time."
+  },
+  {
+    q:"She's venting about her friend. Her friend sounds quite wrong, actually. You:",
+    hint:"This is not an invitation to adjudicate. Read the room.",
+    cat:"Wise Counsel",catBg:"rgba(100,180,255,.12)",catCol:"#64B4FF",
+    opts:[
+      {text:"Listen, validate her feelings, and wait to be asked for your opinion",tier:0,reply:"Masterclass. You gave her what she needed — to feel heard — and nothing she didn't ask for. Perfect."},
+      {text:"'That does sound really frustrating — how are you feeling about it?'",tier:1,reply:"Excellent pivot to her feelings rather than the facts of the case. She's the priority here, not the verdict."},
+      {text:"'Wow, yeah, she was definitely in the wrong there'",tier:2,reply:"She might appreciate the validation, but be careful — they'll make up, and you'll still have called her friend wrong."},
+      {text:"'To be fair to her, I can kind of see her side as well...'",tier:3,reply:"You defended the friend. To her face. While she was venting. This is the conversational equivalent of stepping on a rake."}
+    ],
+    best:"Validate feelings. Ask questions. Reserve judgement until explicitly asked. Then tread carefully."
+  },
+  {
+    q:"She asks if you think her sister is attractive.",
+    hint:"There is only one safe harbour in this entire ocean of wrong answers.",
+    cat:"Impossible Questions",catBg:"rgba(255,61,61,.15)",catCol:"#FF6B6B",
+    opts:[
+      {text:"'I've genuinely never thought about it — you're the one I think about'",tier:0,reply:"Flawless deflection with a compliment embedded inside it. You are a tactical genius. She can't argue with that."},
+      {text:"'I don't really see her that way — she's just your sister to me'",tier:1,reply:"Safe and reasonable. You've depersonalised the sister while not being weird about it. Acceptable."},
+      {text:"'She's alright I suppose, in an objective way'",tier:2,reply:"'Alright I suppose' is not nothing. That's a quiet yes with extra steps. She heard it exactly as intended."},
+      {text:"'Yeah she's pretty fit actually, not going to lie'",tier:3,reply:"You said this. Out loud. To your girlfriend. About her sister. We have nothing more to say to you."}
+    ],
+    best:"Redirect to her. Every time. Any direct answer to this question is a trap. The only exit is flattery."
+  },
+  {
+    q:"She wants to redecorate the living room. You hate the colour she's chosen.",
+    hint:"Pick your battles. This is not one of them.",
+    cat:"Home Diplomacy",catBg:"rgba(255,130,0,.12)",catCol:"#FF9A44",
+    opts:[
+      {text:"'If you love it, I love it — it's going to look great'",tier:0,reply:"Correct. You live in it together. She cares more. Her vision wins. You'll get used to the colour. Trust the process."},
+      {text:"'I'm not sure it's my first choice but let's try a tester pot and see'",tier:1,reply:"Reasonable compromise. You expressed a mild preference without going to war. Mature and sensible."},
+      {text:"'It's a bit bold, isn't it? Maybe something more neutral?'",tier:2,reply:"You questioned her taste on her own home project. She heard 'your choice is wrong.' Tread more lightly."},
+      {text:"'Absolutely not — that colour is genuinely awful and I won't live with it'",tier:3,reply:"'I won't live with it.' Strong words. She is now considering testing that statement. The colour stays. You may not."}
+    ],
+    best:"It's paint. It can be repainted. Her happiness in the home matters more than your colour preferences."
+  },
+  {
+    q:"She says 'we never go out anymore.' You:",
+    hint:"This is both a statement and an accusation. Handle accordingly.",
+    cat:"Relationship Maintenance",catBg:"rgba(180,100,255,.15)",catCol:"#CC88FF",
+    opts:[
+      {text:"'You're right. Let me book something for this weekend — what do you fancy?'",tier:0,reply:"Immediate acknowledgement plus immediate action. She asked for connection, you delivered it in one sentence. Outstanding."},
+      {text:"'I know, I've been rubbish at that lately — shall we plan something?'",tier:1,reply:"Self-aware and collaborative. She'll appreciate that you took ownership and invited her to solve it together."},
+      {text:"'We went out last month...'",tier:2,reply:"You presented a counter-argument to her feelings. Her feelings were not up for debate. Wrong courtroom."},
+      {text:"'I'm tired most evenings — can't we just stay in?'",tier:3,reply:"She told you she misses going out together, and you responded with your own comfort. She now feels invisible. Well done."}
+    ],
+    best:"Acknowledge. Own it. Book something. In that order. Don't argue with the premise."
+  },
+  {
+    q:"Her mum is coming to stay for the weekend. You:",
+    hint:"Your feelings about this are entirely irrelevant. Remember that.",
+    cat:"Family Wisdom",catBg:"rgba(57,255,106,.12)",catCol:"#39FF6A",
+    opts:[
+      {text:"Clean the house, make her mum feel genuinely welcome, be charming",tier:0,reply:"Excellent. You made her mum feel good, which made her feel good about you. Multi-layered victory."},
+      {text:"Be perfectly pleasant and helpful throughout the weekend",tier:1,reply:"Solid. Pleasant and helpful is perfectly acceptable. Not heroic, but entirely sufficient."},
+      {text:"Spend most of the weekend 'working' in another room",tier:2,reply:"Strategic absence. She noticed. Her mum noticed. Everyone noticed. You technically showed up. Barely."},
+      {text:"Spend the weekend loudly announcing how much you value your alone time",tier:3,reply:"You announced your inconvenience to the room. Her mum will remember this. Her mum always remembers everything."}
+    ],
+    best:"Charm the mum. Clean the house. Be present. This weekend is an investment, not an inconvenience."
+  },
+  {
+    q:"She's crying at a sad film. You:",
+    hint:"She does not need you to fix this. The film caused this. The film will resolve this.",
+    cat:"Cinema Conduct",catBg:"rgba(100,180,255,.12)",catCol:"#64B4FF",
+    opts:[
+      {text:"Quietly put your arm around her and say nothing",tier:0,reply:"Perfect. Silent comfort at the right moment. She felt supported without being interrupted. 10 out of 10."},
+      {text:"Hand her tissues without breaking the atmosphere",tier:1,reply:"Practical and considerate. You read the room and provided logistical support. She appreciated it."},
+      {text:"'It's just a film though, isn't it...'",tier:2,reply:"Technically accurate. Emotionally tone-deaf. She knows it's a film. That's not what crying at films is about."},
+      {text:"Laugh and say 'you're not actually crying at this, are you?'",tier:3,reply:"You laughed. At her. While she cried. She will think about this at 2am for the next three weeks."}
+    ],
+    best:"Arm around her. Tissues available. Mouth closed. Let the film do its thing."
+  },
+  {
+    q:"She asks you to come shopping with her for the afternoon.",
+    hint:"Your calendar is clear. There is no acceptable excuse.",
+    cat:"Quality Time",catBg:"rgba(255,184,0,.15)",catCol:"#FFB800",
+    opts:[
+      {text:"Go, carry the bags, show genuine interest in what she's drawn to",tier:0,reply:"Perfect. Present, helpful, interested. She didn't want a shopping assistant, she wanted you there. You were there."},
+      {text:"Go, and mostly stay positive even when it takes longer than expected",tier:1,reply:"You went and you kept it together. The slightly muted enthusiasm was noted, but going at all earns you real credit."},
+      {text:"Go, but spend most of it sighing audibly near the changing rooms",tier:2,reply:"You attended physically. The sighs were a running commentary she didn't ask for. Audible suffering is not silent support."},
+      {text:"'I've got a few things on actually — can we do it another time?'",tier:3,reply:"Your 'few things' were definitely not better than this. She knows. You know. The things know. Just go shopping."}
+    ],
+    best:"Go. Carry things. Ask opinions. Stay awake. This is not complicated."
+  },
+  {
+    q:"She catches you staring at your phone during a conversation.",
+    hint:"You were caught. There is no defence available to you.",
+    cat:"Listening Skills",catBg:"rgba(255,184,0,.15)",catCol:"#FFB800",
+    opts:[
+      {text:"Put the phone face down immediately and say 'sorry — you have my full attention'",tier:0,reply:"Clean and immediate. No excuses, just redirection. The phone went away. You came back. That's enough."},
+      {text:"Put it away and ask her to continue from where she was",tier:1,reply:"Good — you put the phone down and showed you wanted to hear the rest. Active re-engagement. Points earned."},
+      {text:"'Sorry, I was just checking one thing — carry on'",tier:2,reply:"'Just one thing' is the most transparent lie in any relationship. She knows. Put the phone down and say nothing."},
+      {text:"'I was listening though — you were saying...' and then trail off",tier:3,reply:"You claimed to be listening and then immediately proved you weren't by trailing off. A truly impressive double failure."}
+    ],
+    best:"Phone down. Eyes up. 'Sorry, you have my full attention.' That's the complete script."
+  },
+  {
+    q:"She's gone quiet on a car journey and seems distant. You:",
+    hint:"Something is simmering. Your next move matters more than you think.",
+    cat:"Unspoken Signals",catBg:"rgba(100,180,255,.12)",catCol:"#64B4FF",
+    opts:[
+      {text:"'You seem quiet — are you okay? I'm here if you want to talk'",tier:0,reply:"Perfectly observed and gently opened the door without forcing it. She'll walk through it when she's ready."},
+      {text:"Put some music on softly and leave the space comfortable",tier:1,reply:"Good read. Sometimes quiet needs to breathe before it speaks. You gave her that. Understated but effective."},
+      {text:"Fill the silence with chat about random things to lighten the mood",tier:2,reply:"Well-intentioned but it can feel like you're papering over something real. Check in directly first."},
+      {text:"Say nothing and assume it'll resolve itself by the time you get home",tier:3,reply:"It did not resolve itself. It marinated for forty-five minutes and arrived home significantly worse than when it left."}
+    ],
+    best:"Name it gently. 'You seem quiet' opens the door. Then let her choose whether to walk through it."
+  },
+  {
+    q:"She's just told you she got a promotion at work. You:",
+    hint:"This is a moment. Treat it like one.",
+    cat:"Celebrating Her",catBg:"rgba(57,255,106,.12)",catCol:"#39FF6A",
+    opts:[
+      {text:"'That is BRILLIANT — I am so proud of you, let's celebrate tonight'",tier:0,reply:"Perfect. Immediate. Loud. Celebratory. She worked for this and you made her feel every bit of it. Excellent."},
+      {text:"'That's amazing news — you've worked so hard for this, you deserve it'",tier:1,reply:"Warm and specific. You acknowledged the effort behind the result. She'll remember you said that."},
+      {text:"'Oh nice one — well done' and go back to what you were doing",tier:2,reply:"'Nice one.' She just got promoted and you gave her a thumbs up from the sofa. Recalibrate your enthusiasm."},
+      {text:"Immediately start talking about what the extra money could be spent on",tier:3,reply:"She told you she got promoted and you heard 'new budget.' This is her achievement. Let her have it for at least one full day."}
+    ],
+    best:"Big reaction. Make her feel celebrated. Ask about it. This is her moment — be fully in it with her."
+  },
+  {
+    q:"She's nervous before a big presentation or interview. You:",
+    hint:"She doesn't need a coach. She needs a person.",
+    cat:"Partner Support",catBg:"rgba(255,130,0,.12)",catCol:"#FF9A44",
+    opts:[
+      {text:"'You are going to be absolutely brilliant — they're lucky to have you walking in there'",tier:0,reply:"Perfect. Unwavering belief. No caveats. No tips. Just pure, unqualified confidence in her. That's what she needed."},
+      {text:"'You've prepared so well — just be yourself and you'll smash it'",tier:1,reply:"Warm and grounding. You reminded her of her preparation and her authenticity. Really solid."},
+      {text:"Start giving her last-minute tips and things to remember to say",tier:2,reply:"She did not ask for a pre-match briefing. She asked for reassurance. You gave her homework instead."},
+      {text:"'Just try not to overthink it — nerves are usually obvious to people'",tier:3,reply:"You warned her that her nerves would be visible to the room. She is now more nervous AND self-conscious. Incredible work."}
+    ],
+    best:"Believe in her out loud and with conviction. Save any advice for when she asks for it."
+  },
+  {
+    q:"You've been asked to remember to pick up one item at the shop. You get home. You forgot it.",
+    hint:"You know what you did. The question is what you do next.",
+    cat:"Accountability",catBg:"rgba(255,61,61,.15)",catCol:"#FF6B6B",
+    opts:[
+      {text:"'I'm sorry — I completely forgot. I'll go back and get it right now'",tier:0,reply:"Ideal. You owned it instantly and went to fix it. No drama, no excuse. She can work with this."},
+      {text:"'I forgot — I'm really sorry. Shall I order it online for tomorrow?'",tier:1,reply:"Ownership plus a solution. She'll probably say don't bother, but the offer landed well. Good recovery."},
+      {text:"'I knew I'd forgotten something — my head's all over the place today'",tier:2,reply:"Vague self-criticism as a substitute for an actual apology. She wanted the item, not your commentary on your memory."},
+      {text:"'I thought we didn't really need it urgently'",tier:3,reply:"You made an executive decision not to get the one thing she asked for and then explained it as if that were reasonable. It was not."}
+    ],
+    best:"Own it immediately. Offer to fix it. Don't explain why it happened. Just deal with it."
   }
 ];
 
-const VERDICTS = [
-  { min: 1300, emoji: "🏆", rank: "Relationship Legend", text: "You pay real attention, you listen, and you actually get it. She's lucky. The sofa is permanently safe.", bg: "rgba(57,255,106,.08)", border: "rgba(57,255,106,.3)", rankCol: "#39FF6A", banner: "Flawless", sub: "She's framing this score." },
-  { min: 950,  emoji: "😌", rank: "Solid Partner",       text: "You care, you mostly get it right, and your instincts are decent. A few rough edges but nothing unfixable.", bg: "rgba(100,180,255,.08)", border: "rgba(100,180,255,.3)", rankCol: "#64B4FF", banner: "Well Played", sub: "She'd probably show you this result. Positively." },
-  { min: 600,  emoji: "😬", rank: "Work In Progress",    text: "You mean well and she knows it. But there's a gap between meaning well and doing well. Start closing it.", bg: "rgba(255,184,0,.08)", border: "rgba(255,184,0,.3)", rankCol: "#FFB800", banner: "Room To Grow", sub: "You tried. She noticed. Try harder." },
-  { min: 0,    emoji: "🛋️", rank: "Sofa Bound",          text: "Genuinely impressive that you've made it this far. Begin apologising immediately. Don't stop.", bg: "rgba(255,61,61,.08)", border: "rgba(255,61,61,.3)", rankCol: "#FF6B6B", banner: "Game Over", sub: "She's already on her side of the bed." }
+const VERDICTS=[
+  {min:1300,emoji:"🏆",rank:"Relationship Legend",text:"You pay real attention, you listen, and you actually get it. She is genuinely lucky. The sofa is permanently safe.",bg:"rgba(57,255,106,.08)",border:"rgba(57,255,106,.3)",rankCol:"#39FF6A",banner:"Flawless",sub:"She's framing this score."},
+  {min:950,emoji:"😌",rank:"Solid Partner",text:"You care, you mostly get it right, and your instincts are decent. A few rough edges but nothing that can't be fixed with effort.",bg:"rgba(100,180,255,.08)",border:"rgba(100,180,255,.3)",rankCol:"#64B4FF",banner:"Well Played",sub:"She'd probably show you this result. Positively."},
+  {min:600,emoji:"😬",rank:"Work In Progress",text:"You mean well and she knows it. But there's a gap between meaning well and doing well. Time to close it.",bg:"rgba(255,184,0,.08)",border:"rgba(255,184,0,.3)",rankCol:"#FFB800",banner:"Room To Grow",sub:"You tried. She noticed. Try harder."},
+  {min:0,emoji:"🛋️",rank:"Sofa Bound",text:"Genuinely impressive that you've made it this far in any relationship. Begin apologising immediately and don't stop.",bg:"rgba(255,61,61,.08)",border:"rgba(255,61,61,.3)",rankCol:"#FF6B6B",banner:"Game Over",sub:"She's already on her side of the bed."}
 ];
 
-const TIER_CFG = {
-  0: { pts: 100, cls: "tier-perfect", fbCls: "fb-perfect", badgeCls: "tb-perfect", label: "Perfect Answer",  streakBonus: true },
-  1: { pts: 50,  cls: "tier-close",   fbCls: "fb-close",   badgeCls: "tb-close",   label: "Close Enough",   streakBonus: false },
-  2: { pts: 25,  cls: "tier-poor",    fbCls: "fb-poor",    badgeCls: "tb-poor",    label: "Weak Answer",    streakBonus: false },
-  3: { pts: 0,   cls: "tier-fatal",   fbCls: "fb-fatal",   badgeCls: "tb-fatal",   label: "Fatal Mistake",  streakBonus: false, losesLife: true }
+const TIER_CFG={
+  0:{pts:100,cls:"tier-perfect",fbCls:"fb-perfect",badgeCls:"tb-perfect",label:"Perfect Answer",streakBonus:true},
+  1:{pts:50,cls:"tier-close",fbCls:"fb-close",badgeCls:"tb-close",label:"Close Enough",streakBonus:false},
+  2:{pts:25,cls:"tier-poor",fbCls:"fb-poor",badgeCls:"tb-poor",label:"Weak Answer",streakBonus:false},
+  3:{pts:0,cls:"tier-fatal",fbCls:"fb-fatal",badgeCls:"tb-fatal",label:"Fatal Mistake",streakBonus:false,losesLife:true}
 };
 
-let questions=[], current=0, score=0, lives=3, streak=0, bestStreak=0;
-let tally = {0:0,1:0,2:0,3:0};
+let questions=[],current=0,score=0,lives=3,streak=0,bestStreak=0;
+let tally={0:0,1:0,2:0,3:0};
+let currentName='';
+let gameOver=false;
+
+// ── Leaderboard stored in localStorage ──
+function getBoard(){try{return JSON.parse(localStorage.getItem('srtt_board')||'[]')}catch(e){return[]}}
+function saveBoard(b){try{localStorage.setItem('srtt_board',JSON.stringify(b))}catch(e){}}
 
 function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
-
-function show(id){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  const el=document.getElementById(id);el.classList.remove('active');void el.offsetWidth;el.classList.add('active');
-}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const el=document.getElementById(id);el.classList.remove('active');void el.offsetWidth;el.classList.add('active')}
 
 function startGame(){
   questions=shuffle(QS).slice(0,12);
   current=0;score=0;lives=3;streak=0;bestStreak=0;tally={0:0,1:0,2:0,3:0};
+  currentName='';gameOver=false;
   show('screen-quiz');renderQ();
 }
 
@@ -464,7 +697,6 @@ function renderLives(){
   const el=document.getElementById('lives-display');el.innerHTML='';
   for(let i=0;i<3;i++){const s=document.createElement('span');s.className='life'+(i>=lives?' dead':'');s.textContent='❤️';el.appendChild(s);}
 }
-
 function updateStreak(){
   const badge=document.getElementById('streak-badge');
   if(streak>=2){badge.classList.add('show');document.getElementById('streak-num').textContent=streak;}
@@ -481,17 +713,15 @@ function renderQ(){
   document.getElementById('q-hint').textContent=q.hint;
   document.getElementById('hud-pts').textContent=score;
   renderLives();updateStreak();
-
   const opts=document.getElementById('options');opts.innerHTML='';
   const letters=['A','B','C','D'];
-  q._sh=shuffle(q.opts.map((o,i)=>({...o,origIdx:i})));
+  q._sh=shuffle(q.opts.map(o=>({...o})));
   q._sh.forEach((opt,i)=>{
     const btn=document.createElement('button');btn.className='opt';
     btn.innerHTML='<span class="opt-key">'+letters[i]+'</span>'+opt.text;
     btn.onclick=()=>pick(opt.tier,opt,btn,q);
     opts.appendChild(btn);
   });
-
   document.getElementById('feedback').style.display='none';
   const nb=document.getElementById('btn-next');nb.style.display='none';nb.onclick=null;
 }
@@ -499,58 +729,68 @@ function renderQ(){
 function pick(tier,opt,clicked,q){
   document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
   const cfg=TIER_CFG[tier];
-
-  // colour all buttons by tier
-  document.querySelectorAll('.opt').forEach((b,i)=>{
-    const t=q._sh[i].tier;b.classList.add(TIER_CFG[t].cls);
-  });
-
+  document.querySelectorAll('.opt').forEach((b,i)=>{b.classList.add(TIER_CFG[q._sh[i].tier].cls);});
   tally[tier]++;
-
   let pts=cfg.pts;
-  if(cfg.streakBonus){
-    streak++;if(streak>bestStreak)bestStreak=streak;
-    pts+=Math.max(0,(streak-1)*20);
-  } else {
-    streak=0;
-  }
-
+  if(cfg.streakBonus){streak++;if(streak>bestStreak)bestStreak=streak;pts+=Math.max(0,(streak-1)*20);}
+  else{streak=0;}
   if(cfg.losesLife){lives--;flashScreen();renderLives();}
   score+=pts;document.getElementById('hud-pts').textContent=score;
   updateStreak();
-
-  // feedback
   const fb=document.getElementById('feedback');fb.style.display='block';fb.className='feedback '+cfg.fbCls;
   const fbBadge=document.getElementById('fb-badge');fbBadge.className='fb-tier-badge '+cfg.badgeCls;fbBadge.textContent=cfg.label;
   const fbPts=document.getElementById('fb-pts');
   if(pts>0){fbPts.className='fb-pts-pill';fbPts.textContent='+'+pts+' pts';}
   else{fbPts.className='fb-pts-pill no-pts';fbPts.textContent='No points';}
   document.getElementById('fb-text').textContent=opt.reply;
-
   const fbBest=document.getElementById('fb-best');
   if(tier!==0&&q.best){fbBest.style.display='block';fbBest.innerHTML='<strong>Best answer:</strong> '+q.best;}
   else{fbBest.style.display='none';}
-
-  if(tier===0&&pts>100){showPtsPop('+'+pts+' 🔥');}
-  else if(pts>0){showPtsPop('+'+pts);}
-
+  if(tier===0&&pts>100)showPtsPop('+'+pts+' 🔥');
+  else if(pts>0)showPtsPop('+'+pts);
   const nb=document.getElementById('btn-next');nb.style.display='block';
-  if(lives<=0){nb.textContent='See Your Damage →';nb.onclick=()=>showResult(true);}
+  if(lives<=0){gameOver=true;nb.textContent='See Your Damage →';nb.onclick=()=>goToNameEntry();}
   else{nb.textContent=current<questions.length-1?'Continue →':'See Final Score →';nb.onclick=()=>nextQ();}
 }
 
-function nextQ(){current++;if(current>=questions.length)showResult(false);else renderQ();}
+function nextQ(){current++;if(current>=questions.length)goToNameEntry();else renderQ();}
 
 function flashScreen(){const f=document.getElementById('flash');f.classList.add('flash');setTimeout(()=>f.classList.remove('flash'),60);}
-
 function showPtsPop(txt){
-  const p=document.getElementById('pts-pop');
-  p.textContent=txt;
+  const p=document.getElementById('pts-pop');p.textContent=txt;
   p.style.color=txt.includes('🔥')?'#FFB800':'#39FF6A';
   p.classList.remove('show');void p.offsetWidth;p.classList.add('show');
 }
 
-function showResult(gameOver){
+// ── Name Entry ──
+function goToNameEntry(){
+  const v=VERDICTS.find(v=>score>=v.min);
+  document.getElementById('name-banner').textContent=gameOver?'Game Over':v.banner;
+  document.getElementById('name-sub').textContent=gameOver?'You ran out of lives. She saw everything. Now own it.':'How did you do? Add your name to the board.';
+  document.getElementById('name-score').textContent=score;
+  const inp=document.getElementById('name-input');inp.value='';
+  document.getElementById('btn-submit').disabled=false;
+  show('screen-name');
+  inp.focus();
+  inp.onkeydown=e=>{if(e.key==='Enter')submitScore();};
+}
+
+function submitScore(){
+  const inp=document.getElementById('name-input');
+  const name=inp.value.trim();
+  if(!name){inp.style.borderColor='rgba(255,61,61,.6)';inp.placeholder='Enter a name first...';return;}
+  document.getElementById('btn-submit').disabled=true;
+  currentName=name;
+  const board=getBoard();
+  board.push({name,score,date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'})});
+  board.sort((a,b)=>b.score-a.score);
+  if(board.length>20)board.length=20;
+  saveBoard(board);
+  showResult();
+}
+
+// ── Result Screen ──
+function showResult(){
   show('screen-result');
   document.getElementById('final-pts').textContent=score;
   document.getElementById('s-perfect').textContent=tally[0];
@@ -564,7 +804,31 @@ function showResult(gameOver){
   document.getElementById('v-emoji').textContent=v.emoji;
   const vr=document.getElementById('v-rank');vr.textContent=v.rank;vr.style.color=v.rankCol;
   document.getElementById('v-text').textContent=v.text;
+  renderLeaderboard();
 }
+
+function renderLeaderboard(){
+  const board=getBoard();
+  const container=document.getElementById('lb-container');
+  if(!board.length){container.innerHTML='<div class="lb-empty">No scores yet — you\'re the first brave soul.</div>';return;}
+  const rankSymbols=['🥇','🥈','🥉'];
+  let rows=board.map((entry,i)=>{
+    const isYou=currentName&&entry.name===currentName&&entry.score===score;
+    const rankDisplay=i<3?rankSymbols[i]:'#'+(i+1);
+    return`<tr class="${isYou?'lb-you':''}">
+      <td><span class="lb-rank ${i===0?'gold':i===1?'silver':i===2?'bronze':''}">${rankDisplay}</span></td>
+      <td>${escHtml(entry.name)}</td>
+      <td>${entry.date||''}</td>
+      <td>${entry.score}</td>
+    </tr>`;
+  }).join('');
+  container.innerHTML=`<div class="lb-wrapper"><table class="lb-table">
+    <thead><tr><th>#</th><th>Name</th><th>Date</th><th>Score</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table></div>`;
+}
+
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 </script>
 </body>
 </html>

@@ -173,6 +173,14 @@ body{min-height:100vh;overflow-x:hidden;position:relative}
 
 .btn-again{display:block;width:100%;padding:16px;background:var(--red);border:none;border-radius:10px;font-family:'Black Han Sans',sans-serif;font-size:24px;text-transform:uppercase;color:#fff;cursor:pointer;letter-spacing:.04em;transition:all .15s;box-shadow:0 4px 24px var(--red-glow)}
 .btn-again:hover{transform:translateY(-2px);box-shadow:0 8px 32px var(--red-glow)}
+.btn-board{display:block;width:100%;padding:13px;background:transparent;border:1px solid var(--border2);border-radius:10px;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);cursor:pointer;margin-top:10px;transition:all .15s}
+.btn-board:hover{background:var(--card);border-color:rgba(255,255,255,.25);color:var(--text)}
+.lb-back{display:flex;align-items:center;gap:8px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);cursor:pointer;margin-bottom:1.5rem;transition:color .15s;background:none;border:none;padding:0}
+.lb-back:hover{color:var(--text)}
+.lb-standalone-title{font-family:'Black Han Sans',sans-serif;font-size:clamp(32px,7vw,56px);text-transform:uppercase;line-height:1;margin-bottom:.4rem;text-shadow:3px 3px 0 var(--red-dark)}
+.lb-standalone-sub{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem}
+.lb-clear-btn{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:none;border:1px solid var(--border);border-radius:6px;padding:4px 10px;cursor:pointer;transition:all .15s;margin-left:auto}
+.lb-clear-btn:hover{border-color:rgba(255,61,61,.4);color:#FF6B6B}
 
 /* EFFECTS */
 .flash-overlay{position:fixed;inset:0;z-index:999;background:rgba(255,61,61,.2);pointer-events:none;opacity:0;transition:opacity .5s}
@@ -204,7 +212,7 @@ body{min-height:100vh;overflow-x:hidden;position:relative}
     <div class="main-title">Say The<br>Right Thing</div>
     <div class="tagline">For Men. Good Luck. You'll Need It.</div>
     <div class="feature-grid">
-      <div class="feat"><div class="feat-title">30 Questions</div><div class="feat-desc">12 random ones each game — no two sessions alike</div></div>
+      <div class="feat"><div class="feat-title">40 Questions</div><div class="feat-desc">12 random ones each game — no two sessions alike</div></div>
       <div class="feat"><div class="feat-title">3 Lives</div><div class="feat-desc">Some questions have TWO wrong answers. Yes, really.</div></div>
     </div>
     <div class="score-key">
@@ -216,6 +224,7 @@ body{min-height:100vh;overflow-x:hidden;position:relative}
     </div>
     <p class="pre-text">She's asking the questions. You're supplying the answers. Choose wisely, or spend the night explaining yourself.</p>
     <button class="btn-start" onclick="startGame()">Start The Game</button>
+    <button class="btn-board" onclick="showStandaloneBoard()">🏆 View Leaderboard</button>
   </div>
 
   <!-- QUIZ -->
@@ -287,6 +296,21 @@ body{min-height:100vh;overflow-x:hidden;position:relative}
       <div id="lb-container"></div>
     </div>
     <button class="btn-again" onclick="startGame()">Play Again</button>
+  </div>
+
+  <!-- LEADERBOARD STANDALONE -->
+  <div class="screen" id="screen-board">
+    <button class="lb-back" onclick="show('screen-start')">← Back to start</button>
+    <div class="lb-standalone-title">Hall of Shame</div>
+    <div class="lb-standalone-sub">&amp; occasional glory</div>
+    <div class="lb-section">
+      <div class="lb-title" style="justify-content:space-between">
+        <span style="display:flex;align-items:center;gap:8px"><span class="lb-title-icon">🏆</span> All-time scores</span>
+        <button class="lb-clear-btn" onclick="clearBoard()">Clear board</button>
+      </div>
+      <div id="lb-standalone-container"></div>
+    </div>
+    <button class="btn-start" onclick="startGame()" style="margin-top:.5rem">Play Now</button>
   </div>
 
 </div></div>
@@ -657,8 +681,131 @@ const QS = [
       {text:"'I thought we didn't really need it urgently'",tier:3,reply:"You made an executive decision not to get the one thing she asked for and then explained it as if that were reasonable. It was not."}
     ],
     best:"Own it immediately. Offer to fix it. Don't explain why it happened. Just deal with it."
+  },
+
+  // ── BATCH 3 (10 new questions) ──
+  {
+    q:"She's just told you she wants to try a new hobby — pottery, pole fitness, something completely unexpected. You:",
+    hint:"Your face is doing something right now. Control your face.",
+    cat:"Enthusiastic Support",catBg:"rgba(57,255,106,.12)",catCol:"#39FF6A",
+    opts:[
+      {text:"'That sounds amazing — I love that you're trying something new'",tier:0,reply:"Perfect. Immediate, genuine enthusiasm. She'll remember you were the first person who didn't question it."},
+      {text:"'Oh interesting! What made you want to try that?'",tier:1,reply:"Curiosity over judgement. You showed genuine interest and asked her to tell you more. Very well done."},
+      {text:"'Ha, really? That's... not what I expected. Cool though'",tier:2,reply:"The laugh and the pause said everything. She noticed. Try leading with support next time before surprise."},
+      {text:"'Is that not a bit expensive / difficult / random?'",tier:3,reply:"She came to you excited about something new and you immediately audited it. The hobby is happening. Your opinion was not requested."}
+    ],
+    best:"Enthusiasm first. Questions second. Scepticism never, or at least not out loud in the first 30 seconds."
+  },
+  {
+    q:"She asks if you remembered your anniversary. You did not.",
+    hint:"There is no good version of this. There is only a least-bad version.",
+    cat:"Critical Failures",catBg:"rgba(255,61,61,.15)",catCol:"#FF6B6B",
+    opts:[
+      {text:"'I am so sorry. That is entirely on me and I want to make it up to you properly'",tier:0,reply:"Clean ownership with no deflection and a commitment to fix it. Remarkably good given the circumstances."},
+      {text:"'I haven't forgotten — I just haven't told you the plan yet'",tier:1,reply:"Bold. Risky. You now need to produce a plan within the next four hours. Make it a good one."},
+      {text:"'I thought we weren't doing anything big this year'",tier:2,reply:"You tried to rewrite the brief retroactively. She did not agree to this. This conversation is not over."},
+      {text:"'Oh come on, it's just a date on a calendar'",tier:3,reply:"'Just a date on a calendar.' You may collect your things. The sofa has been upgraded to the pavement."}
+    ],
+    best:"Own it completely. Apologise immediately. Then produce something genuinely good within 24 hours."
+  },
+  {
+    q:"She's getting ready for a big night out with the girls. She's been in the bathroom for 45 minutes. You:",
+    hint:"Time is a social construct. Remember that.",
+    cat:"Patience Under Pressure",catBg:"rgba(255,184,0,.15)",catCol:"#FFB800",
+    opts:[
+      {text:"Sit quietly, have a drink ready for her, and tell her she looks incredible when she appears",tier:0,reply:"Flawless. Patient, prepared, and your first words were a compliment. She's leaving in an excellent mood. Partly thanks to you."},
+      {text:"Say nothing about the time. Just tell her she looks amazing.",tier:1,reply:"Correct instinct. Zero time commentary, immediate compliment. She'll be out the door happy."},
+      {text:"'We said we'd leave at 8 and it's now 8:35, just so you know'",tier:2,reply:"You delivered a time audit. She knows what time it is. The audit was not helpful. It was noted."},
+      {text:"Knock on the door and ask how much longer she'll be",tier:3,reply:"You knocked. On the bathroom door. During a big night out getting ready. That knock will be discussed at dinner tonight."}
+    ],
+    best:"Patience. Compliment. Drink ready. Never, under any circumstances, mention the time."
+  },
+  {
+    q:"She says 'I feel like you don't make an effort any more.' You:",
+    hint:"Do not — under any circumstances — list all the things you have done recently.",
+    cat:"Relationship Maintenance",catBg:"rgba(180,100,255,.15)",catCol:"#CC88FF",
+    opts:[
+      {text:"'You're right, and I'm sorry. What would make you feel more appreciated?'",tier:0,reply:"Outstanding. You accepted it, apologised, and handed the solution to her. That is exactly the correct move."},
+      {text:"'I hear you — I want to do better. Can we think of some things together?'",tier:1,reply:"Collaborative and humble. You didn't get defensive and you invited partnership. She can work with this."},
+      {text:"'I do make effort — I organised [thing] last month'",tier:2,reply:"You presented a case study in your own defence. She doesn't want evidence. She wants change. Put the evidence down."},
+      {text:"'I feel like you don't notice the effort I do make, to be honest'",tier:3,reply:"You made it about you. She told you she feels underappreciated and you told her she's wrong to feel that way. Extraordinary."}
+    ],
+    best:"Accept it. Apologise. Ask what she needs. In that order. Do not defend. Ever."
+  },
+  {
+    q:"She's been offered a job in another city. It would be a big deal for her career. You:",
+    hint:"Your feelings about this are secondary. For now.",
+    cat:"Big Moments",catBg:"rgba(57,255,106,.12)",catCol:"#39FF6A",
+    opts:[
+      {text:"'That's incredible — you should be so proud. Let's figure out the logistics together'",tier:0,reply:"Perfect. You celebrated her first, then made it clear you'd solve the practical stuff together. She felt supported in both directions."},
+      {text:"'Wow, that's a huge deal — how are you feeling about it?'",tier:1,reply:"Good instinct to check in on her feelings before jumping to your own. She'll appreciate being asked."},
+      {text:"'That's great, but what does it mean for us though?'",tier:2,reply:"You jumped to the 'us' problem before finishing celebrating her win. The 'us' question is valid — just not yet. Let her have the moment first."},
+      {text:"'I don't really want to move — I've got everything set up here'",tier:3,reply:"She got a career-defining offer and your first sentence was about your own convenience. She will remember this conversation for a very long time."}
+    ],
+    best:"Celebrate her first. Ask how she feels second. Discuss logistics together third. Your preferences come last."
+  },
+  {
+    q:"She asks you to describe her in three words. You:",
+    hint:"This is not a trick question. It is, however, a test.",
+    cat:"Knowing Her",catBg:"rgba(255,130,0,.12)",catCol:"#FF9A44",
+    opts:[
+      {text:"Give three genuine, specific, thoughtful words that actually describe her",tier:0,reply:"If you managed this, well done. Three real words. Not generic. Not lazy. She felt truly seen. That's rare."},
+      {text:"'Beautiful, kind, and the funniest person I know'",tier:1,reply:"Warm and complimentary. Slightly generic but delivered with feeling. She'll take it. It counts."},
+      {text:"'Lovely... funny... nice?' said while clearly thinking of words on the spot",tier:2,reply:"The pause gave you away. 'Nice' especially. She is many things. 'Nice' is what you say about a biscuit."},
+      {text:"'Ha, this is a trap isn't it'",tier:3,reply:"You called her question a trap. Instead of just describing her. She now knows you have no idea what three words to use. Damning."}
+    ],
+    best:"Prepare three genuine, specific words in advance. If you can't do this, you haven't been paying attention."
+  },
+  {
+    q:"You're at a party and she's clearly had enough. She gives you the look. You:",
+    hint:"You know the look. Everyone knows the look.",
+    cat:"Unspoken Signals",catBg:"rgba(100,180,255,.12)",catCol:"#64B4FF",
+    opts:[
+      {text:"Immediately start saying your goodbyes and get her out within 10 minutes",tier:0,reply:"You read the look correctly and acted on it without making her ask out loud. She will love you for this. Genuinely."},
+      {text:"Catch her eye, nod, and signal 'five minutes' — then deliver on five minutes",tier:1,reply:"You acknowledged the look and committed to a timeline. As long as you actually left in five minutes, this is fine."},
+      {text:"Give her a 'just a bit longer' look back and turn away",tier:2,reply:"You overruled the look. She will remember that you saw it and ignored it. The journey home will be quiet."},
+      {text:"Keep chatting, laughing, and pretend you didn't see it",tier:3,reply:"You saw the look. You chose to ignore the look. You will now be having a very different conversation in the car. Enjoy the drive."}
+    ],
+    best:"When the look appears, the party is over. Move swiftly, efficiently, and without making her ask twice."
+  },
+  {
+    q:"She's telling a story you've definitely heard before. In fact you've heard it four times. You:",
+    hint:"This is not about the story. It has never been about the story.",
+    cat:"Listening Skills",catBg:"rgba(255,184,0,.15)",catCol:"#FFB800",
+    opts:[
+      {text:"Listen as if it's the first time. React genuinely. Ask a question at the end.",tier:0,reply:"This is the move. Every. Single. Time. She's not telling the story — she's connecting with you. You connected back. Perfect."},
+      {text:"Listen warmly and laugh at the right moments, even though you know they're coming",tier:1,reply:"You performed listening beautifully. The laughs were timed well. She felt heard. That's what matters."},
+      {text:"Listen but let a small smile cross your face that suggests you've heard this before",tier:2,reply:"The smile gave it away. She clocked it. You got away with it this time, but that smile is on file."},
+      {text:"'You've told me this before — the one about [key detail], right?'",tier:3,reply:"You interrupted her story to inform her that she's told it before. She knows. That's not the point. The point is she wanted to tell you again."}
+    ],
+    best:"Listen like it's new. React like it's new. Ask a question like it's new. It costs you nothing and means everything to her."
+  },
+  {
+    q:"She wants to visit her family for the weekend. You have vague plans with the lads.",
+    hint:"There is a right answer here and you already know what it is.",
+    cat:"Priority Management",catBg:"rgba(255,100,100,.15)",catCol:"#FF8080",
+    opts:[
+      {text:"Rearrange the lads plans without drama and go with her, genuinely",tier:0,reply:"Correct. Family trip wins. The lads will still be there. You chose her without making it feel like a sacrifice. Excellent."},
+      {text:"Go with her but let her know you've moved some plans around — once",tier:1,reply:"You went and you only mentioned the sacrifice once. That's acceptable. Don't mention it again. Ever."},
+      {text:"'Can't you go without me? I've already sort of committed to the lads'",tier:2,reply:"'Sort of committed' to the lads over her family. She heard every word of that sentence and filed it carefully away."},
+      {text:"Tell her you've already made firm plans and can't change them now",tier:3,reply:"The lads' plans were not firm. You made them firm specifically to get out of a family visit. She knows this. She always knows."}
+    ],
+    best:"Go. Cheerfully. Without itemising the sacrifice. The lads will reschedule. This moment will not."
+  },
+  {
+    q:"She asks 'what are you thinking about?' You are thinking about absolutely nothing.",
+    hint:"This is the most dangerous question in the English language. Handle with care.",
+    cat:"Advanced Communication",catBg:"rgba(180,100,255,.15)",catCol:"#CC88FF",
+    opts:[
+      {text:"'Honestly? Nothing — my brain was completely blank. Tell me something though'",tier:0,reply:"Perfect. Honest, self-aware, and you immediately redirected to her. She found this charming. Well done."},
+      {text:"'Just drifting — why, what's on your mind?'",tier:1,reply:"Smooth deflection to her. She probably wanted to talk about something anyway. You handed her the floor. Good instinct."},
+      {text:"'Nothing important' and leave it there",tier:2,reply:"A conversational dead end. She was looking for connection, you gave her a closed door. Open it slightly next time."},
+      {text:"Make up something complicated to seem interesting",tier:3,reply:"You invented a fake inner life. She asked a simple question and you performed a TED talk. She now suspects you're hiding something."}
+    ],
+    best:"Honesty plus curiosity about her. 'Nothing, but tell me something' opens the conversation instead of ending it."
   }
 ];
+
 
 const VERDICTS=[
   {min:1300,emoji:"🏆",rank:"Relationship Legend",text:"You pay real attention, you listen, and you actually get it. She is genuinely lucky. The sofa is permanently safe.",bg:"rgba(57,255,106,.08)",border:"rgba(57,255,106,.3)",rankCol:"#39FF6A",banner:"Flawless",sub:"She's framing this score."},
@@ -808,12 +955,16 @@ function showResult(){
 }
 
 function renderLeaderboard(){
+  renderLeaderboardInto('lb-container',currentName,score);
+}
+
+function renderLeaderboardInto(containerId, highlightName, highlightScore){
   const board=getBoard();
-  const container=document.getElementById('lb-container');
+  const container=document.getElementById(containerId);
   if(!board.length){container.innerHTML='<div class="lb-empty">No scores yet — you\'re the first brave soul.</div>';return;}
   const rankSymbols=['🥇','🥈','🥉'];
   let rows=board.map((entry,i)=>{
-    const isYou=currentName&&entry.name===currentName&&entry.score===score;
+    const isYou=highlightName&&entry.name===highlightName&&entry.score===highlightScore;
     const rankDisplay=i<3?rankSymbols[i]:'#'+(i+1);
     return`<tr class="${isYou?'lb-you':''}">
       <td><span class="lb-rank ${i===0?'gold':i===1?'silver':i===2?'bronze':''}">${rankDisplay}</span></td>
@@ -829,6 +980,19 @@ function renderLeaderboard(){
 }
 
 function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+
+function showStandaloneBoard(){
+  renderLeaderboardInto('lb-standalone-container',null,null);
+  show('screen-board');
+}
+
+function clearBoard(){
+  if(confirm('Clear the entire leaderboard? This cannot be undone.')){
+    saveBoard([]);
+    renderLeaderboardInto('lb-standalone-container',null,null);
+  }
+}
+
 </script>
 </body>
 </html>
